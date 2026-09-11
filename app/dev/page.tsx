@@ -1,10 +1,10 @@
 import React from "react";
-import Dropdown from "../components/experiments/Dropdown";
+import InfoModal from "../components/experiments/InfoModal";
 
 export default function Page() {
   return (
     <div className="flex justify-center items-center h-screen w-screen">
-      <Dropdown />
+      <InfoModal />
     </div>
   );
 }
