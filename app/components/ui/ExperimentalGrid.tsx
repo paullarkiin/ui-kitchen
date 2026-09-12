@@ -1,27 +1,29 @@
 "use client";
 
-import AnimatedGradientLoader from "../experiments/_chat-loader/AnimatedGradientLoader";
+import { AnimatedGradientTwo } from "../experiments/_chat-loader/AnimatedGraidentTwo";
+import Dropdown from "../experiments/Dropdown";
 import ExperimentsCard from "./ExperimentsCard";
 
 const experiments = [
   {
     id: 1,
     title: "Animated Graident Loader",
-    component: AnimatedGradientLoader,
-    size: "long", // 3x1
+    date: "Jan 2025",
+    component: AnimatedGradientTwo,
+    size: "large", // 3x1
   },
   {
     id: 2,
     title: "Interactive Form",
     date: "Jan 2026",
-    component: ExperimentsCard,
-    size: "tall", // 1x2
+    component: Dropdown,
+    size: "wide", // 1x2
   },
   {
     id: 3,
     title: "Data Visualization",
     component: ExperimentsCard,
-    size: "wide", // 2x1
+    size: "small", // 2x1
   },
   {
     id: 4,

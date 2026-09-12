@@ -9,43 +9,69 @@ export default function InfoModal() {
 
   useEffect(() => {
     const handleKeyPress = (e: KeyboardEvent) => {
-      if (e.shiftKey && e.code === "KeyK") {
+      if (e.metaKey && e.code === "KeyK") {
         e.preventDefault();
-        console.log("keys pressed");
-        setIsOpen(!isOpen);
+        setIsOpen((open) => !open);
       }
 
       if (e.code === "Escape") {
-        console.log("exit");
+        setIsOpen(false);
       }
     };
     window.addEventListener("keydown", handleKeyPress);
     return () => window.removeEventListener("keydown", handleKeyPress);
-  }, [isOpen]);
+  }, []);
 
   const handleOpen = () => {
-    console.log("clicked");
-    setIsOpen(!isOpen);
+    setIsOpen((open) => !open);
   };
 
   return (
     <div>
       <button
-        className=" flex flex-row items-center gap-1 text-2xl p-3 rounded-3xl bg-fuchsia-200"
+        className="flex flex-row items-center gap-1 rounded bg-[#f4f4f4] p-3 text-base"
         onClick={handleOpen}
+        aria-expanded={isOpen}
+        aria-haspopup="dialog"
       >
-        <Command /> K
+        <Command size={16} /> K
       </button>
       {isOpen && (
-        <div className="w-2xl h-fit bg-white border border-gray-100 rounded mt-4 p-4">
-          <div className="flex flex-row justify-between">
-            <p>Info</p>
-            <p>
-              Website inspired by xyz, this is a collection of UI components
-              hand made without AI{" "}
-            </p>
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/20 p-4"
+          onClick={() => setIsOpen(false)}
+        >
+          <div
+            className="h-fit w-full max-w-2xl rounded border border-gray-100 bg-white p-6 shadow-xl"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="info-modal-title"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <h2 id="info-modal-title" className="sr-only">
+              Site information
+            </h2>
+
+            <div className="flex flex-col gap-8">
+              <section>
+                <h3 className="mb-3 text-sm font-medium">Navigation</h3>
+                <ul className="space-y-2">
+                  <li>→ Go to home</li>
+                  <li>→ Links</li>
+                  <li>→ Colophon</li>
+                </ul>
+              </section>
+
+              <section>
+                <h3 className="mb-3 text-sm font-medium">Socials</h3>
+                <ul className="space-y-2">
+                  <li>→ Twitter</li>
+                  <li>→ Personal site</li>
+                  <li>→ Github</li>
+                </ul>
+              </section>
+            </div>
           </div>
-          <div className="">Built with love by Paul larkin </div>
         </div>
       )}
     </div>
