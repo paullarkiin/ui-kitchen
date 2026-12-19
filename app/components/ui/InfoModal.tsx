@@ -34,7 +34,7 @@ export default function InfoModal() {
   return (
     <div ref={containerRef} className="relative">
       <button
-        className="rounded bg-[#f4f4f4] p-3 text-base"
+        className="rounded bg-[#F0F0F0] p-3 text-base"
         onClick={() => setIsOpen((open) => !open)}
         aria-expanded={isOpen}
         aria-haspopup="dialog"

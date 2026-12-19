@@ -33,7 +33,7 @@ export default function MenuModal({
   return (
     <div>
       <button
-        className="flex flex-row items-center gap-1 rounded bg-[#f4f4f4] p-3 text-base"
+        className="flex flex-row items-center gap-1 rounded bg-white p-3 text-base"
         onClick={handleOpen}
         aria-expanded={isOpen}
         aria-haspopup="dialog"
