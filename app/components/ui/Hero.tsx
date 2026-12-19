@@ -1,6 +1,6 @@
 import Link from "next/link";
 import InfoModal from "./InfoModal";
-import MenuModal from "./MenuModal";
+import MenuModal from "../experiments/MenuModal";
 
 const isDev = process.env.NODE_ENV === "development";
 
@@ -17,10 +17,10 @@ export default function Hero() {
             <Link className="rounded bg-[#f4f4f4] p-3 text-base" href="/dev">
               Dev mode
             </Link>
-            <InfoModal />
+           <MenuModal />
           </>
         )}
-        <MenuModal />
+          <InfoModal />
       </div>
     </div>
   );
