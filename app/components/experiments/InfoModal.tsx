@@ -4,12 +4,16 @@ import { useEffect, useState } from "react";
 import { Command } from "lucide-react";
 
 // spilt out inside hook
-export default function InfoModal() {
+export default function InfoModal({
+  enableShortcut = true,
+}: {
+  enableShortcut?: boolean;
+}) {
   const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {
     const handleKeyPress = (e: KeyboardEvent) => {
-      if (e.metaKey && e.code === "KeyK") {
+      if (enableShortcut && e.metaKey && e.code === "KeyK") {
         e.preventDefault();
         setIsOpen((open) => !open);
       }
@@ -20,7 +24,7 @@ export default function InfoModal() {
     };
     window.addEventListener("keydown", handleKeyPress);
     return () => window.removeEventListener("keydown", handleKeyPress);
-  }, []);
+  }, [enableShortcut]);
 
   const handleOpen = () => {
     setIsOpen((open) => !open);

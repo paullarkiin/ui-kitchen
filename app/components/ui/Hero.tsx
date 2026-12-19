@@ -1,5 +1,6 @@
 import Link from "next/link";
 import InfoModal from "../experiments/InfoModal";
+import MenuModal from "../experiments/MenuModal";
 
 export default function Hero() {
   return (
@@ -12,6 +13,7 @@ export default function Hero() {
         <Link className="rounded bg-[#f4f4f4] p-3 text-base" href="/dev">
           Dev mode
         </Link>
+        <MenuModal />
         <InfoModal />
       </div>
     </div>

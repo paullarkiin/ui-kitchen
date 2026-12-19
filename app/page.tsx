@@ -6,7 +6,7 @@ import Hero from "./components/ui/Hero";
 
 export default function Home() {
   return (
-    <div className="w-auto m-h-screen font-sans">
+    <div className="mx-auto w-full max-w-7xl m-h-screen font-sans">
       <Hero />
       <main className="mx-8 mb-16">
         <GalleryGrid />
