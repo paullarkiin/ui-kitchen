@@ -1,6 +1,8 @@
 import Link from "next/link";
-import InfoModal from "../experiments/InfoModal";
+import InfoModal from "./InfoModal";
 import MenuModal from "../experiments/MenuModal";
+
+const isDev = process.env.NODE_ENV === "development";
 
 export default function Hero() {
   return (
@@ -10,10 +12,14 @@ export default function Hero() {
         <p>A collection of UI experiments from across the web</p>
       </div>
       <div className="flex flex-row gap-6">
-        <Link className="rounded bg-[#f4f4f4] p-3 text-base" href="/dev">
-          Dev mode
-        </Link>
-        <MenuModal />
+        {isDev && (
+          <>
+            <Link className="rounded bg-[#f4f4f4] p-3 text-base" href="/dev">
+              Dev mode
+            </Link>
+            <MenuModal />
+          </>
+        )}
         <InfoModal />
       </div>
     </div>

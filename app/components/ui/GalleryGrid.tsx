@@ -1,7 +1,7 @@
 "use client";
 
 import Dropdown from "../experiments/Dropdown";
-import InfoModal from "../experiments/InfoModal";
+import InfoModal from "./InfoModal";
 import Marquee from "../experiments/Marquee";
 import { AnimatedGradientTwo } from "../experiments/_chat-loader/AnimatedGraidentTwo";
 
