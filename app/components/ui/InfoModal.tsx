@@ -37,8 +37,9 @@ export default function InfoModal({
         onClick={handleOpen}
         aria-expanded={isOpen}
         aria-haspopup="dialog"
+        aria-label="Site information"
       >
-        <Command size={16} /> K
+        <Command size={16} aria-hidden="true" /> K
       </button>
       {isOpen && (
         <div
