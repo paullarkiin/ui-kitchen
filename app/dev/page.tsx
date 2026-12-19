@@ -1,13 +1,13 @@
 import React from "react";
 import { notFound } from "next/navigation";
-import InfoModal from "../components/ui/InfoModal";
+import MenuModal from "../components/ui/MenuModal";
 
 export default function Page() {
   if (process.env.NODE_ENV !== "development") notFound();
 
   return (
     <div className="flex justify-center items-center h-screen w-screen">
-      <InfoModal />
+      <MenuModal />
     </div>
   );
 }

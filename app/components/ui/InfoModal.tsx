@@ -1,81 +1,73 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { Command } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 
-// spilt out inside hook
-export default function InfoModal({
-  enableShortcut = true,
-}: {
-  enableShortcut?: boolean;
-}) {
+const inspirations = [
+  { company: "OpenAI", note: "Animated gradient loader from the ChatGPT interface." },
+  { company: "Linear", note: "Command menu opened with ⌘K." },
+  { company: "Vercel", note: "Smooth scrolling marquee of logos." },
+  { company: "Apple", note: "Minimal dropdown menu with soft transitions." },
+];
+
+export default function InfoModal() {
   const [isOpen, setIsOpen] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    if (!isOpen) return;
+
     const handleKeyPress = (e: KeyboardEvent) => {
-      if (enableShortcut && e.metaKey && e.code === "KeyK") {
-        e.preventDefault();
-        setIsOpen((open) => !open);
-      }
-
-      if (e.code === "Escape") {
-        setIsOpen(false);
-      }
+      if (e.code === "Escape") setIsOpen(false);
     };
-    window.addEventListener("keydown", handleKeyPress);
-    return () => window.removeEventListener("keydown", handleKeyPress);
-  }, [enableShortcut]);
+    const handleClickOutside = (e: MouseEvent) => {
+      if (!containerRef.current?.contains(e.target as Node)) setIsOpen(false);
+    };
 
-  const handleOpen = () => {
-    setIsOpen((open) => !open);
-  };
+    window.addEventListener("keydown", handleKeyPress);
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      window.removeEventListener("keydown", handleKeyPress);
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, [isOpen]);
 
   return (
-    <div>
+    <div ref={containerRef} className="relative">
       <button
-        className="flex flex-row items-center gap-1 rounded bg-[#f4f4f4] p-3 text-base"
-        onClick={handleOpen}
+        className="rounded bg-[#f4f4f4] p-3 text-base"
+        onClick={() => setIsOpen((open) => !open)}
         aria-expanded={isOpen}
         aria-haspopup="dialog"
-        aria-label="Site information"
+        aria-controls="info-modal"
       >
-        <Command size={16} aria-hidden="true" /> K
+        Info
       </button>
       {isOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/20 p-4"
-          onClick={() => setIsOpen(false)}
+          id="info-modal"
+          className="absolute right-0 top-full z-50 mt-2 w-[min(56rem,calc(100vw-4rem))] rounded border border-gray-100 bg-white p-6 shadow-xl"
+          role="dialog"
+          aria-labelledby="info-modal-title"
         >
-          <div
-            className="h-fit w-full max-w-2xl rounded border border-gray-100 bg-white p-6 shadow-xl"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="info-modal-title"
-            onClick={(event) => event.stopPropagation()}
-          >
-            <h2 id="info-modal-title" className="sr-only">
-              Site information
-            </h2>
+          <h2 id="info-modal-title" className="sr-only">
+            Site information
+          </h2>
 
-            <div className="flex flex-col gap-8">
-              <section>
-                <h3 className="mb-3 text-sm font-medium">Navigation</h3>
-                <ul className="space-y-2">
-                  <li>→ Go to home</li>
-                  <li>→ Links</li>
-                  <li>→ Colophon</li>
-                </ul>
-              </section>
+          <div className="grid grid-cols-[minmax(6rem,1fr)_3fr] gap-x-8">
+            <p>Info</p>
+            <p className="max-w-md">
+              Each component is inspired by a different product or UI element
+              I liked and wanted to re-create myself.
+            </p>
 
-              <section>
-                <h3 className="mb-3 text-sm font-medium">Socials</h3>
-                <ul className="space-y-2">
-                  <li>→ Twitter</li>
-                  <li>→ Personal site</li>
-                  <li>→ Github</li>
-                </ul>
-              </section>
-            </div>
+            <ul className="col-span-2 mt-12 grid grid-cols-subgrid gap-y-1">
+              {inspirations.map(({ company, note }) => (
+                <li key={company} className="col-span-2 grid grid-cols-subgrid">
+                  <span>{company}</span>
+                  <span className="text-gray-500">{note}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       )}

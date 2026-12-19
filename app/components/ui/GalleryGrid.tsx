@@ -1,7 +1,7 @@
 "use client";
 
 import Dropdown from "../experiments/Dropdown";
-import InfoModal from "./InfoModal";
+import MenuModal from "./MenuModal";
 import Marquee from "../experiments/Marquee";
 import { AnimatedGradientTwo } from "../experiments/_chat-loader/AnimatedGraidentTwo";
 
@@ -16,7 +16,7 @@ const experiments = [
   },
   {
     id: 3,
-    component: () => <InfoModal enableShortcut={false} />,
+    component: () => <MenuModal enableShortcut={false} />,
   },
   {
     id: 4,
