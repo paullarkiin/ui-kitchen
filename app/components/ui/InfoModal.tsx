@@ -1,13 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-
-const inspirations = [
-  { company: "OpenAI", note: "Animated gradient loader from the ChatGPT interface." },
-  { company: "Linear", note: "Command menu opened with ⌘K." },
-  { company: "Vercel", note: "Smooth scrolling marquee of logos." },
-  { company: "Apple", note: "Minimal dropdown menu with soft transitions." },
-];
+import { experiments } from "./experiments";
 
 export default function InfoModal() {
   const [isOpen, setIsOpen] = useState(false);
@@ -61,10 +55,10 @@ export default function InfoModal() {
             </p>
 
             <ul className="col-span-2 mt-12 grid grid-cols-subgrid gap-y-1">
-              {inspirations.map(({ company, note }) => (
-                <li key={company} className="col-span-2 grid grid-cols-subgrid">
+              {experiments.map(({ id, company, inspiration }) => (
+                <li key={id} className="col-span-2 grid grid-cols-subgrid">
                   <span>{company}</span>
-                  <span className="text-gray-500">{note}</span>
+                  <span className="text-gray-500">{inspiration}</span>
                 </li>
               ))}
             </ul>

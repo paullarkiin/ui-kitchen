@@ -1,28 +1,6 @@
 "use client";
 
-import Dropdown from "../experiments/Dropdown";
-import MenuModal from "../experiments/MenuModal";
-import Marquee from "../experiments/Marquee";
-import { AnimatedGradientTwo } from "../experiments/_chat-loader/AnimatedGraidentTwo";
-
-const experiments = [
-  {
-    id: 1,
-    component: AnimatedGradientTwo,
-  },
-  {
-    id: 2,
-    component: Dropdown,
-  },
-  {
-    id: 3,
-    component: () => <MenuModal enableShortcut={false} />,
-  },
-  {
-    id: 4,
-    component: Marquee,
-  },
-];
+import { experiments } from "./experiments";
 
 export default function GalleryGrid() {
   return (
