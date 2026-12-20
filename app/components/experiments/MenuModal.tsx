@@ -18,13 +18,15 @@ export default function MenuModal({
         setIsOpen((open) => !open);
       }
 
-      if (e.code === "Escape") {
+      if (e.code === "Escape" && isOpen) {
+        // Stops Escape from also closing a <dialog> this menu sits inside.
+        e.preventDefault();
         setIsOpen(false);
       }
     };
     window.addEventListener("keydown", handleKeyPress);
     return () => window.removeEventListener("keydown", handleKeyPress);
-  }, [enableShortcut]);
+  }, [enableShortcut, isOpen]);
 
   const handleOpen = () => {
     setIsOpen((open) => !open);
