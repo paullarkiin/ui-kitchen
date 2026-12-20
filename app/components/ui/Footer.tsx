@@ -13,7 +13,7 @@ export default function Footer() {
         </a>
       </span>
       <span className="rounded-full bg-[#f4f4f4] px-3 py-1 text-sm">
-        v0.1.0
+        v1.0.0
       </span>
     </div>
   );
