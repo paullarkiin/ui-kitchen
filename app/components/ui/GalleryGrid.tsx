@@ -5,6 +5,10 @@ import { Maximize2 } from "lucide-react";
 import ExperimentModal from "./ExperimentModal";
 import { experiments, type Experiment } from "./experiments";
 
+// Touch screens have no hover, so the title and icon stay visible there.
+const hoverLabel =
+  "rounded bg-white transition-opacity duration-150 [@media(hover:hover)]:opacity-0 group-hover:opacity-100 group-has-focus-visible:opacity-100";
+
 export default function GalleryGrid() {
   const [selected, setSelected] = useState<Experiment | null>(null);
 
@@ -25,11 +29,16 @@ export default function GalleryGrid() {
                   setSelected(experiment);
                 }
               }}
-              className={`relative flex h-140 w-full cursor-pointer items-center justify-center rounded-lg border border-zinc-200 bg-[#F0F0F0] p-6 ${
+              className={`group relative flex h-140 w-full cursor-pointer items-center justify-center rounded-lg border border-zinc-200 bg-[#F0F0F0] p-6 ${
                 experiment.interactive ? "*:cursor-auto" : ""
               }`}
             >
               <Component />
+              <span
+                className={`pointer-events-none absolute bottom-3 left-3 px-3 py-2.5 text-sm ${hoverLabel}`}
+              >
+                {experiment.title}
+              </span>
               <button
                 type="button"
                 aria-haspopup="dialog"
@@ -38,10 +47,9 @@ export default function GalleryGrid() {
                   event.stopPropagation();
                   setSelected(experiment);
                 }}
-                className="absolute bottom-3 left-3 flex cursor-pointer! items-center gap-2 rounded px-3 py-2.5 text-sm hover:bg-white"
+                className={`absolute right-3 bottom-3 cursor-pointer! p-3 hover:text-black ${hoverLabel}`}
               >
-                {experiment.title}
-                <Maximize2 size={14} aria-hidden="true" />
+                <Maximize2 size={16} aria-hidden="true" />
               </button>
             </div>
           );
