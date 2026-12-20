@@ -1,0 +1,49 @@
+.marquee {
+  display: flex;
+  width: 100%;
+  overflow: hidden;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 20%,
+    #000 80%,
+    transparent
+  );
+}
+
+/* The trailing padding matches the gap, so the two copies join seamlessly. */
+.group {
+  display: flex;
+  flex-shrink: 0;
+  min-width: 100%;
+  justify-content: space-around;
+  gap: 3rem;
+  padding-right: 3rem;
+  animation: scroll 20s linear infinite;
+}
+
+.paused .group {
+  animation-play-state: paused;
+}
+
+@media (hover: hover) {
+  .marquee:hover .group {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes scroll {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    overflow-x: auto;
+  }
+
+  .group {
+    animation: none;
+  }
+}
