@@ -1,36 +1,45 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# UI Kitchen
 
-## Getting Started
+A collection of UI experiments from across the web. I find a component I like on a real site or app, then rebuild it myself to see how it works.
 
-First, run the development server:
+## Experiments
+
+| Experiment | Inspired by | What it does |
+| --- | --- | --- |
+| [Gradient loader](app/components/experiments/_chat-loader/AnimatedGraidentTwo.tsx) | OpenAI | Soft gradients that drift behind a blur, all in CSS |
+| [Dropdown](app/components/experiments/Dropdown.tsx) | Apple | Rows that expand one at a time to show more detail |
+| [Command menu](app/components/experiments/MenuModal.tsx) | Linear | A menu for navigation and links that sits above the page |
+| [Dev toolbar](app/components/experiments/DevToolbar.tsx) | Astro | A floating toolbar where each tool opens its own panel |
+| [Marquee](app/components/experiments/Marquee.tsx) | Vercel | A looping row of names that pauses on hover |
+| [Comment box](app/components/experiments/CommentBox.tsx) | Todoist | A single line that opens into a full editor on focus |
+
+These are my own remakes for learning. They aren't affiliated with or endorsed by the companies that inspired them.
+
+## Run it locally
+
+You need Node.js 20.9 or later.
 
 ```bash
+git clone https://github.com/paullarkiin/ui-kitchen.git
+cd ui-kitchen
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open [localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Add an experiment
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Build the component in `app/components/experiments/`.
+2. Add it to the list in [`experiments.tsx`](app/components/ui/experiments.tsx), with its title, description and the company that inspired it.
 
-## Learn More
+The gallery, detail view and info panel all read from that list.
 
-To learn more about Next.js, take a look at the following resources:
+## Built with
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- [Next.js](https://nextjs.org) and [React](https://react.dev)
+- [TypeScript](https://www.typescriptlang.org)
+- [Tailwind CSS](https://tailwindcss.com)
+- [Lucide](https://lucide.dev) icons
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Made by [Paul Larkin](https://www.paullarkin.info).
