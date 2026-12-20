@@ -32,9 +32,9 @@ export const experiments: Experiment[] = [
     id: 2,
     title: "Dropdown",
     company: "Apple",
-    inspiration: "Minimal dropdown menu with soft transitions.",
+    inspiration: "Expanding rows on the iPhone page.",
     description:
-      "A single row that opens to show more detail underneath. The row stays put while the panel eases in below it and the plus turns into a close icon.",
+      "Three rows that open one at a time to show more detail underneath. The card grows downwards to make room, and the chevron folds flat and back the other way instead of rotating.",
     date: "Jan 2026",
     interactive: true,
     component: Dropdown,
