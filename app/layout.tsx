@@ -8,8 +8,14 @@ const geistSans = Geist({
 });
 
 export const metadata: Metadata = {
-  title: "UI Kitchen",
+  title: { default: "UI Kitchen", template: "%s · UI Kitchen" },
   description: "A collection of UI experiments from across the web",
+  openGraph: {
+    type: "website",
+    siteName: "UI Kitchen",
+    title: "UI Kitchen",
+    description: "A collection of UI experiments from across the web",
+  },
 };
 
 export const viewport: Viewport = {
