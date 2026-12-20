@@ -62,7 +62,7 @@ export default function DevToolbar() {
             role="switch"
             aria-checked={showBadge}
             onClick={() => setShowBadge((show) => !show)}
-            className="flex w-full items-center justify-between rounded text-left text-white focus-visible:outline-white!"
+            className="relative flex w-full items-center justify-between rounded text-left before:absolute before:-inset-3 text-white focus-visible:outline-white!"
           >
             Show audit badge
             <span

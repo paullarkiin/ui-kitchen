@@ -47,7 +47,7 @@ export default function GalleryGrid() {
                   event.stopPropagation();
                   setSelected(experiment);
                 }}
-                className={`absolute right-3 bottom-3 cursor-pointer! p-3 hover:text-black motion-safe:active:scale-96 ${hoverLabel}`}
+                className={`absolute right-3 bottom-3 cursor-pointer! p-3 before:absolute before:-inset-0.5 hover:text-black motion-safe:active:scale-96 ${hoverLabel}`}
               >
                 <Maximize2 size={16} aria-hidden="true" />
               </button>

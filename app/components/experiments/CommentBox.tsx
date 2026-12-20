@@ -43,7 +43,7 @@ export default function CommentBox() {
         onClick={() => setIsExpanded(!isExpanded)}
         aria-expanded={isExpanded}
         aria-controls={listId}
-        className="flex items-center gap-1 rounded font-semibold"
+        className="relative flex items-center gap-1 rounded font-semibold before:absolute before:-inset-3"
       >
         <ChevronRight
           size={16}
@@ -100,7 +100,7 @@ export default function CommentBox() {
           value={draft}
           onChange={(event) => setDraft(event.target.value)}
           onFocus={() => setIsActive(true)}
-          className={`block w-full resize-none bg-transparent px-3 py-2.5 text-base outline-none! transition-[height] duration-200 ease-panel motion-reduce:transition-none sm:text-sm ${
+          className={`block w-full resize-none bg-transparent px-3 py-2.5 text-base outline-none! placeholder:text-[#737373] transition-[height] duration-200 ease-panel motion-reduce:transition-none sm:text-sm ${
             isActive ? "h-16" : "h-11 sm:h-10"
           }`}
         />
@@ -120,7 +120,7 @@ export default function CommentBox() {
                 <button
                   type="button"
                   onClick={handleCancel}
-                  className="rounded-md bg-[#F0F0F0] px-2.5 py-1.5 sm:px-3"
+                  className="relative rounded-md bg-[#F0F0F0] px-2.5 py-1.5 before:absolute before:-inset-y-1.5 before:inset-x-0 sm:px-3"
                 >
                   Cancel
                 </button>
@@ -128,7 +128,7 @@ export default function CommentBox() {
                   type="button"
                   onClick={handleSubmit}
                   disabled={!canSubmit}
-                  className="rounded-md bg-[#CF3520] px-2.5 py-1.5 sm:px-3 text-white transition-opacity duration-150 disabled:opacity-40 motion-reduce:transition-none"
+                  className="relative rounded-md bg-[#CF3520] px-2.5 py-1.5 text-white before:absolute before:-inset-y-1.5 before:inset-x-0 sm:px-3 transition-opacity duration-150 disabled:opacity-40 motion-reduce:transition-none"
                 >
                   Comment
                 </button>
