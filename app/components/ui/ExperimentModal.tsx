@@ -50,7 +50,7 @@ export default function ExperimentModal({
       }}
       className="m-auto h-fit max-h-[calc(100dvh-2rem)] w-[calc(100vw-2rem)] max-w-6xl overflow-y-auto overscroll-contain rounded-lg bg-white text-foreground shadow-xl transition-[opacity,scale] duration-200 ease-panel backdrop:bg-black/20 backdrop:transition-opacity backdrop:duration-200 backdrop:ease-panel data-closing:scale-97 data-closing:opacity-0 data-closing:duration-150 data-closing:backdrop:opacity-0 data-closing:backdrop:duration-150 motion-reduce:transition-none motion-reduce:backdrop:transition-none starting:scale-97 starting:opacity-0 starting:backdrop:opacity-0"
     >
-      <div className="grid md:h-[min(44rem,calc(100dvh-2rem))] md:grid-cols-[minmax(0,1fr)_20rem]">
+      <div className="grid grid-cols-1 md:h-[min(44rem,calc(100dvh-2rem))] md:grid-cols-[minmax(0,1fr)_20rem]">
         <div className="flex h-80 items-center justify-center bg-[#F0F0F0] p-6 md:h-full">
           <Component />
         </div>
