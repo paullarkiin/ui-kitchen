@@ -1,4 +1,5 @@
 import type { ComponentType } from "react";
+import DevToolbar from "../experiments/DevToolbar";
 import Dropdown from "../experiments/Dropdown";
 import Marquee from "../experiments/Marquee";
 import MenuModal from "../experiments/MenuModal";
@@ -52,6 +53,17 @@ export const experiments: Experiment[] = [
   },
   {
     id: 4,
+    title: "Dev toolbar",
+    company: "Astro",
+    inspiration: "Floating dev toolbar from the Astro dev server.",
+    description:
+      "A small toolbar that floats over a site while you build it. Each tool opens a panel above the bar, and its name slides open beside the icon, a detail borrowed from the navigation on my own site.",
+    date: "Dec 2026",
+    interactive: true,
+    component: DevToolbar,
+  },
+  {
+    id: 5,
     title: "Marquee",
     company: "Vercel",
     inspiration: "Smooth scrolling marquee of logos.",
