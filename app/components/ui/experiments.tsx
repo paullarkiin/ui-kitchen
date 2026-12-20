@@ -1,4 +1,5 @@
 import type { ComponentType } from "react";
+import CommentBox from "../experiments/CommentBox";
 import DevToolbar from "../experiments/DevToolbar";
 import Dropdown from "../experiments/Dropdown";
 import Marquee from "../experiments/Marquee";
@@ -72,5 +73,16 @@ export const experiments: Experiment[] = [
     date: "Dec 2026",
     interactive: false,
     component: Marquee,
+  },
+  {
+    id: 6,
+    title: "Comment box",
+    company: "Todoist",
+    inspiration: "Comment box from the Todoist task view.",
+    description:
+      "A single line that opens into a full editor when you focus it, then folds away if you leave it empty. Press ⌘ and Enter to post, or Escape to cancel.",
+    date: "Dec 2026",
+    interactive: true,
+    component: CommentBox,
   },
 ];
