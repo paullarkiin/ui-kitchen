@@ -56,8 +56,8 @@ export const experiments: Experiment[] = [
     company: "Vercel",
     inspiration: "Smooth scrolling marquee of logos.",
     description:
-      "A row of logos that scrolls in a continuous loop. This one is still in progress.",
-    date: "Sep 2026",
+      "A row of names that scrolls in a continuous loop and fades out at both edges. It pauses on hover and whenever it is off screen.",
+    date: "Dec 2026",
     interactive: false,
     component: Marquee,
   },
