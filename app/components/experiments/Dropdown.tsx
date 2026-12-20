@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { Plus } from "lucide-react";
 
 export default function Dropdown() {
   const [isOpen, setIsOpen] = useState(false);
@@ -11,7 +12,7 @@ export default function Dropdown() {
 
   return (
     // container
-    <div>
+    <div className="relative">
       <button
         type="button"
         onClick={handleOpen}
@@ -19,13 +20,21 @@ export default function Dropdown() {
         className="flex flex-row justify-between items-center bg-white w-2xs p-4 text-left"
       >
         <span className="text-black">This is a list item</span>
-        <span className="text-black" aria-hidden="true">➕</span>
+        <Plus
+          size={16}
+          aria-hidden="true"
+          className={`text-black transition-[rotate] ease-panel motion-reduce:transition-none ${
+            isOpen ? "rotate-45 duration-200" : "duration-150"
+          }`}
+        />
       </button>
-      {isOpen && (
-        <div className="bg-white p-4 text-black">
-          Hello this is some text
-        </div>
-      )}
+      <div
+        className={`absolute inset-x-0 top-full bg-white p-4 text-black transition-[opacity,translate,visibility] ease-panel motion-reduce:transition-none ${
+          isOpen ? "duration-200" : "invisible -translate-y-1 opacity-0 duration-150"
+        }`}
+      >
+        Hello this is some text
+      </div>
     </div>
   );
 }

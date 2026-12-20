@@ -7,7 +7,7 @@ import { experiments, type Experiment } from "./experiments";
 
 // Touch screens have no hover, so the title and icon stay visible there.
 const hoverLabel =
-  "rounded bg-white transition-opacity duration-150 [@media(hover:hover)]:opacity-0 group-hover:opacity-100 group-has-focus-visible:opacity-100";
+  "rounded bg-white transition-[opacity,scale] duration-150 motion-reduce:transition-none [@media(hover:hover)]:opacity-0 group-hover:opacity-100 group-has-focus-visible:opacity-100";
 
 export default function GalleryGrid() {
   const [selected, setSelected] = useState<Experiment | null>(null);
@@ -47,7 +47,7 @@ export default function GalleryGrid() {
                   event.stopPropagation();
                   setSelected(experiment);
                 }}
-                className={`absolute right-3 bottom-3 cursor-pointer! p-3 hover:text-black ${hoverLabel}`}
+                className={`absolute right-3 bottom-3 cursor-pointer! p-3 hover:text-black motion-safe:active:scale-96 ${hoverLabel}`}
               >
                 <Maximize2 size={16} aria-hidden="true" />
               </button>

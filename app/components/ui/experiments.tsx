@@ -34,7 +34,7 @@ export const experiments: Experiment[] = [
     company: "Apple",
     inspiration: "Minimal dropdown menu with soft transitions.",
     description:
-      "A single row that opens to show more detail underneath. The starting point is the plain version: one button, one panel and no animation yet.",
+      "A single row that opens to show more detail underneath. The row stays put while the panel eases in below it and the plus turns into a close icon.",
     date: "Jan 2026",
     interactive: true,
     component: Dropdown,
